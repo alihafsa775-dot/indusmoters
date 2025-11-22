@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indus Motors - Premium Car Showroom</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+    }
+
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #3b82f6;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-in-out;
+    }
+
+    .mobile-menu.active {
+      max-height: 500px;
+    }
+
+    .hamburger {
+      width: 28px;
+      height: 20px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      position: absolute;
+      height: 3px;
+      width: 100%;
+      background: white;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger span:nth-child(1) {
+      top: 0;
+    }
+
+    .hamburger span:nth-child(2) {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .hamburger span:nth-child(3) {
+      bottom: 0;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg);
+      top: 50%;
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg);
+      bottom: 50%;
+    }
+
+    .hero-image {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1920&h=1080&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .spec-badge {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      padding: 8px 16px;
+      border-radius: 20px;
+      color: white;
+      font-size: 14px;
+      display: inline-block;
+      margin: 4px;
+    }
+
+    .page-container {
+      display: none;
+    }
+
+    .page-container.active {
+      display: block;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50"><!-- Sticky Navigation -->
+  <nav id="navbar" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white sticky top-0 z-50 shadow-lg">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex justify-between items-center h-16">
+     <div class="flex items-center">
+      <svg class="w-10 h-10 mr-3" viewbox="0 0 100 100" fill="white"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="3" /> <path d="M30 50 L45 35 L55 45 L70 30" stroke="currentColor" stroke-width="4" fill="none" />
+      </svg>
+      <div>
+       <div id="nav-company-name" class="text-xl font-bold">
+        Indus Motors
+       </div>
+       <div id="nav-tagline" class="text-xs text-blue-200">
+        Premium Auto Excellence
+       </div>
+      </div>
+     </div><!-- Desktop Menu -->
+     <div class="hidden md:flex space-x-6"><a href="#" class="nav-link py-2" data-page="home">Home</a> <a href="#" class="nav-link py-2" data-page="about">About Us</a> <a href="#" class="nav-link py-2" data-page="cars">All Cars</a> <a href="#" class="nav-link py-2" data-page="sell">Sell Your Car</a> <a href="#" class="nav-link py-2" data-page="purchase">Purchase Car</a> <a href="#" class="nav-link py-2" data-page="contact">Contact Us</a>
+     </div><!-- Mobile Hamburger -->
+     <div class="md:hidden">
+      <div class="hamburger" id="hamburger"><span></span> <span></span> <span></span>
+      </div>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div class="mobile-menu md:hidden" id="mobile-menu">
+     <div class="py-4 space-y-3"><a href="#" class="block py-2 px-4 hover:bg-blue-800 rounded" data-page="home">Home</a> <a href="#" class="block py-2 px-4 hover:bg-blue-800 rounded" data-page="about">About Us</a> <a href="#" class="block py-2 px-4 hover:bg-blue-800 rounded" data-page="cars">All Cars</a> <a href="#" class="block py-2 px-4 hover:bg-blue-800 rounded" data-page="sell">Sell Your Car</a> <a href="#" class="block py-2 px-4 hover:bg-blue-800 rounded" data-page="purchase">Purchase Car</a> <a href="#" class="block py-2 px-4 hover:bg-blue-800 rounded" data-page="contact">Contact Us</a>
+     </div>
+    </div>
+   </div>
+  </nav><!-- Home Page -->
+  <div id="page-home" class="page-container active"><!-- Hero Section -->
+   <section class="hero-image text-white" style="height: 60%;">
+    <div class="max-w-7xl mx-auto px-4 h-full flex flex-col justify-center items-center text-center">
+     <h1 id="hero-title" class="text-4xl md:text-6xl font-bold mb-4 fade-in">Welcome to Indus Motors</h1>
+     <p id="hero-subtitle" class="text-lg md:text-2xl mb-8 fade-in">Your Destination for Premium Automobiles</p><button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full text-lg font-semibold transition-all shadow-lg hover:shadow-xl" data-page="cars">Browse Our Collection</button>
+    </div>
+   </section><!-- Featured Cars -->
+   <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+     <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Featured Vehicles</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="featured-cars"></div>
+    </div>
+   </section><!-- Why Choose Us -->
+   <section class="py-16 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-4">
+     <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Why Choose Indus Motors</h2>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white p-8 rounded-lg shadow-lg text-center card-hover">
+       <div class="text-blue-600 text-5xl mb-4">
+        ✓
+       </div>
+       <h3 class="text-xl font-bold mb-3">Quality Assured</h3>
+       <p class="text-gray-600">Every vehicle inspected and certified</p>
+      </div>
+      <div class="bg-white p-8 rounded-lg shadow-lg text-center card-hover">
+       <div class="text-blue-600 text-5xl mb-4">
+        💰
+       </div>
+       <h3 class="text-xl font-bold mb-3">Best Prices</h3>
+       <p class="text-gray-600">Competitive pricing and financing options</p>
+      </div>
+      <div class="bg-white p-8 rounded-lg shadow-lg text-center card-hover">
+       <div class="text-blue-600 text-5xl mb-4">
+        🤝
+       </div>
+       <h3 class="text-xl font-bold mb-3">Trusted Service</h3>
+       <p class="text-gray-600">Professional support every step of the way</p>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- About Page -->
+  <div id="page-about" class="page-container">
+   <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+     <h1 class="text-4xl md:text-5xl font-bold mb-8 text-gray-800">About Indus Motors</h1>
+     <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+      <p>Welcome to <span id="about-company-name" class="font-semibold text-blue-600">Indus Motors</span>, your premier destination for quality automobiles in Khanpur. With years of experience in the automotive industry, we've built our reputation on trust, transparency, and customer satisfaction.</p>
+      <p>Our showroom features an extensive collection of vehicles, from luxury sedans to powerful SUVs, all carefully selected and thoroughly inspected to meet the highest standards of quality and performance.</p>
+      <p>At Indus Motors, we believe in providing more than just cars – we provide complete automotive solutions. Whether you're looking to purchase your dream vehicle or sell your current one, our experienced team is here to guide you through every step of the process.</p>
+      <div class="bg-blue-50 p-6 rounded-lg mt-8">
+       <h3 class="text-2xl font-bold mb-4 text-blue-900">Our Mission</h3>
+       <p>To deliver exceptional automotive experiences by offering premium vehicles, transparent pricing, and unmatched customer service to the communities we serve.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+       <div class="bg-gray-50 p-6 rounded-lg">
+        <h4 class="text-xl font-bold mb-3 text-gray-800">Our Values</h4>
+        <ul class="space-y-2 text-gray-700">
+         <li>✓ Integrity in every transaction</li>
+         <li>✓ Quality assured vehicles</li>
+         <li>✓ Customer-first approach</li>
+         <li>✓ Transparent pricing</li>
+        </ul>
+       </div>
+       <div class="bg-gray-50 p-6 rounded-lg">
+        <h4 class="text-xl font-bold mb-3 text-gray-800">What We Offer</h4>
+        <ul class="space-y-2 text-gray-700">
+         <li>✓ Wide vehicle selection</li>
+         <li>✓ Financing assistance</li>
+         <li>✓ Trade-in services</li>
+         <li>✓ After-sales support</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- All Cars Page -->
+  <div id="page-cars" class="page-container">
+   <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+     <h1 class="text-4xl md:text-5xl font-bold mb-12 text-gray-800">Our Complete Collection</h1>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="all-cars"></div>
+    </div>
+   </section>
+  </div><!-- Car Detail Page -->
+  <div id="page-car-detail" class="page-container">
+   <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4"><button class="mb-6 text-blue-600 hover:text-blue-800 font-semibold" data-page="cars">← Back to All Cars</button>
+     <div id="car-detail-content"></div>
+    </div>
+   </section>
+  </div><!-- Sell Your Car Page -->
+  <div id="page-sell" class="page-container">
+   <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+     <h1 class="text-4xl md:text-5xl font-bold mb-8 text-gray-800">Sell Your Car</h1>
+     <div class="bg-blue-50 p-8 rounded-lg mb-8">
+      <h2 class="text-2xl font-bold mb-4 text-blue-900">Get the Best Value for Your Vehicle</h2>
+      <p class="text-lg text-gray-700">At Indus Motors, we make selling your car simple and hassle-free. Get a fair market price and quick payment.</p>
+     </div>
+     <form id="sell-form" class="space-y-6 bg-white shadow-lg p-8 rounded-lg">
+      <div class="grid md:grid-cols-2 gap-6">
+       <div><label class="block text-gray-700 font-semibold mb-2" for="sell-name">Your Name</label> <input type="text" id="sell-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your name" required>
+       </div>
+       <div><label class="block text-gray-700 font-semibold mb-2" for="sell-phone">Phone Number</label> <input type="tel" id="sell-phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter phone number" required>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div><label class="block text-gray-700 font-semibold mb-2" for="sell-make">Car Make</label> <input type="text" id="sell-make" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., BMW, Toyota" required>
+       </div>
+       <div><label class="block text-gray-700 font-semibold mb-2" for="sell-model">Car Model</label> <input type="text" id="sell-model" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 3 Series, Corolla" required>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div><label class="block text-gray-700 font-semibold mb-2" for="sell-year">Year</label> <input type="number" id="sell-year" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 2020" required>
+       </div>
+       <div><label class="block text-gray-700 font-semibold mb-2" for="sell-mileage">Mileage (km)</label> <input type="number" id="sell-mileage" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 50000" required>
+       </div>
+      </div>
+      <div><label class="block text-gray-700 font-semibold mb-2" for="sell-price">Expected Price (PKR)</label> <input type="number" id="sell-price" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 5000000" required>
+      </div>
+      <div><label class="block text-gray-700 font-semibold mb-2" for="sell-description">Additional Details</label> <textarea id="sell-description" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell us about your car's condition, features, etc." required></textarea>
+      </div><button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-lg text-lg font-semibold transition-all shadow-lg hover:shadow-xl">Submit Your Car</button>
+     </form>
+     <div id="sell-success" class="hidden mt-6 bg-green-50 border border-green-200 text-green-800 px-6 py-4 rounded-lg">
+      <p class="font-semibold">✓ Thank you! We've received your submission and will contact you shortly.</p>
+     </div>
+    </div>
+   </section>
+  </div><!-- Purchase Car Page -->
+  <div id="page-purchase" class="page-container">
+   <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+     <h1 class="text-4xl md:text-5xl font-bold mb-8 text-gray-800">Purchase Your Dream Car</h1>
+     <div class="bg-blue-50 p-8 rounded-lg mb-8">
+      <h2 class="text-2xl font-bold mb-4 text-blue-900">Find Your Perfect Vehicle</h2>
+      <p class="text-lg text-gray-700">Tell us what you're looking for and we'll help you find the perfect match from our collection.</p>
+     </div>
+     <form id="purchase-form" class="space-y-6 bg-white shadow-lg p-8 rounded-lg">
+      <div class="grid md:grid-cols-2 gap-6">
+       <div><label class="block text-gray-700 font-semibold mb-2" for="purchase-name">Your Name</label> <input type="text" id="purchase-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your name" required>
+       </div>
+       <div><label class="block text-gray-700 font-semibold mb-2" for="purchase-phone">Phone Number</label> <input type="tel" id="purchase-phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter phone number" required>
+       </div>
+      </div>
+      <div><label class="block text-gray-700 font-semibold mb-2" for="purchase-email">Email</label> <input type="email" id="purchase-email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email" required>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div><label class="block text-gray-700 font-semibold mb-2" for="purchase-type">Vehicle Type</label> <select id="purchase-type" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required> <option value="">Select type</option> <option value="sedan">Sedan</option> <option value="suv">SUV</option> <option value="hatchback">Hatchback</option> <option value="luxury">Luxury</option> </select>
+       </div>
+       <div><label class="block text-gray-700 font-semibold mb-2" for="purchase-budget">Budget Range (PKR)</label> <select id="purchase-budget" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required> <option value="">Select budget</option> <option value="under-2m">Under 2 Million</option> <option value="2m-5m">2-5 Million</option> <option value="5m-10m">5-10 Million</option> <option value="above-10m">Above 10 Million</option> </select>
+       </div>
+      </div>
+      <div><label class="block text-gray-700 font-semibold mb-2" for="purchase-requirements">Specific Requirements</label> <textarea id="purchase-requirements" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell us about your preferences (color, features, year, etc.)" required></textarea>
+      </div><button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-lg text-lg font-semibold transition-all shadow-lg hover:shadow-xl">Submit Your Request</button>
+     </form>
+     <div id="purchase-success" class="hidden mt-6 bg-green-50 border border-green-200 text-green-800 px-6 py-4 rounded-lg">
+      <p class="font-semibold">✓ Thank you! We've received your request and will contact you with matching options soon.</p>
+     </div>
+    </div>
+   </section>
+  </div><!-- Contact Page -->
+  <div id="page-contact" class="page-container">
+   <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+     <h1 class="text-4xl md:text-5xl font-bold mb-12 text-gray-800">Contact Us</h1>
+     <div class="grid md:grid-cols-2 gap-12">
+      <div>
+       <div class="bg-blue-50 p-8 rounded-lg mb-6">
+        <h2 class="text-2xl font-bold mb-6 text-blue-900">Get In Touch</h2>
+        <div class="space-y-4">
+         <div class="flex items-start">
+          <div class="text-blue-600 text-2xl mr-4">
+           👤
+          </div>
+          <div>
+           <p class="font-semibold text-gray-800">Owner</p>
+           <p id="contact-owner-name" class="text-gray-700">Mujahid Hussain</p>
+          </div>
+         </div>
+         <div class="flex items-start">
+          <div class="text-blue-600 text-2xl mr-4">
+           📞
+          </div>
+          <div>
+           <p class="font-semibold text-gray-800">Phone</p>
+           <p id="contact-phone" class="text-gray-700">0300-5054662</p>
+          </div>
+         </div>
+         <div class="flex items-start">
+          <div class="text-blue-600 text-2xl mr-4">
+           📧
+          </div>
+          <div>
+           <p class="font-semibold text-gray-800">Email</p>
+           <p id="contact-email" class="text-gray-700 break-all">mujahidhussain11223asdhdh@gmail.com</p>
+          </div>
+         </div>
+         <div class="flex items-start">
+          <div class="text-blue-600 text-2xl mr-4">
+           📍
+          </div>
+          <div>
+           <p class="font-semibold text-gray-800">Address</p>
+           <p id="contact-address" class="text-gray-700">Bypass Road, Khanpur</p>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="bg-gray-100 p-6 rounded-lg">
+        <h3 class="text-xl font-bold mb-4 text-gray-800">Business Hours</h3>
+        <div class="space-y-2 text-gray-700">
+         <p>Monday - Saturday: 9:00 AM - 8:00 PM</p>
+         <p>Sunday: 10:00 AM - 6:00 PM</p>
+        </div>
+       </div>
+      </div>
+      <div>
+       <form id="contact-form" class="bg-white shadow-lg p-8 rounded-lg space-y-6">
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">Send Us a Message</h2>
+        <div><label class="block text-gray-700 font-semibold mb-2" for="contact-form-name">Your Name</label> <input type="text" id="contact-form-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your name" required>
+        </div>
+        <div><label class="block text-gray-700 font-semibold mb-2" for="contact-form-email">Email</label> <input type="email" id="contact-form-email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email" required>
+        </div>
+        <div><label class="block text-gray-700 font-semibold mb-2" for="contact-form-phone">Phone</label> <input type="tel" id="contact-form-phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your phone" required>
+        </div>
+        <div><label class="block text-gray-700 font-semibold mb-2" for="contact-form-message">Message</label> <textarea id="contact-form-message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="How can we help you?" required></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-lg text-lg font-semibold transition-all shadow-lg hover:shadow-xl">Send Message</button> <a id="contact-form-whatsapp" href="https://wa.me/923005054662?text=Hello, I would like to inquire about your vehicles" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center bg-green-500 hover:bg-green-600 text-white py-4 rounded-lg text-lg font-semibold transition-all shadow-lg hover:shadow-xl">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg> WhatsApp </a>
+        </div>
+       </form>
+       <div id="contact-success" class="hidden mt-6 bg-green-50 border border-green-200 text-green-800 px-6 py-4 rounded-lg">
+        <p class="font-semibold">✓ Thank you! We've received your message and will respond soon.</p>
+       </div>
+       <div class="mt-6 bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-lg border-2 border-green-200">
+        <h3 class="text-xl font-bold mb-3 text-gray-800 flex items-center">
+         <svg class="w-6 h-6 mr-2 text-green-600" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg> Prefer WhatsApp?</h3>
+        <p class="text-gray-700 mb-4">Get instant responses by chatting with us directly on WhatsApp</p><a id="contact-whatsapp-btn" href="https://wa.me/923005054662?text=Hello, I would like to inquire about your vehicles" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center bg-green-500 hover:bg-green-600 text-white py-4 rounded-lg text-lg font-semibold transition-all shadow-lg hover:shadow-xl">
+         <svg class="w-6 h-6 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg> Chat on WhatsApp </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+   <div class="max-w-7xl mx-auto px-4">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+     <div>
+      <h3 id="footer-company-name" class="text-xl font-bold mb-4">Indus Motors</h3>
+      <p class="text-gray-400">Your trusted partner in premium automobiles.</p>
+     </div>
+     <div>
+      <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+      <ul class="space-y-2">
+       <li><a href="#" class="text-gray-400 hover:text-white transition-colors" data-page="home">Home</a></li>
+       <li><a href="#" class="text-gray-400 hover:text-white transition-colors" data-page="about">About Us</a></li>
+       <li><a href="#" class="text-gray-400 hover:text-white transition-colors" data-page="cars">All Cars</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="text-lg font-semibold mb-4">Services</h4>
+      <ul class="space-y-2">
+       <li><a href="#" class="text-gray-400 hover:text-white transition-colors" data-page="sell">Sell Your Car</a></li>
+       <li><a href="#" class="text-gray-400 hover:text-white transition-colors" data-page="purchase">Purchase Car</a></li>
+       <li><a href="#" class="text-gray-400 hover:text-white transition-colors" data-page="contact">Contact Us</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="text-lg font-semibold mb-4">Contact</h4>
+      <ul class="space-y-2 text-gray-400">
+       <li id="footer-phone">📞 0300-5054662</li>
+       <li id="footer-address">📍 Bypass Road, Khanpur</li>
+      </ul>
+     </div>
+    </div>
+    <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+     <p>© 2024 <span id="footer-copyright" class="font-semibold">Indus Motors</span>. All rights reserved.</p>
+    </div>
+   </div>
+  </footer><!-- WhatsApp Float Button --> <a id="whatsapp-button" href="https://wa.me/923005054662" target="_blank" rel="noopener noreferrer" class="whatsapp-float bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-2xl transition-all">
+   <svg class="w-12 h-12" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+   </svg></a>
+  <script>
+    const defaultConfig = {
+      company_name: "Indus Motors",
+      tagline: "Premium Auto Excellence",
+      owner_name: "Mujahid Hussain",
+      phone_number: "0300-5054662",
+      email: "mujahidhussain11223asdhdh@gmail.com",
+      address: "Bypass Road, Khanpur",
+      whatsapp_number: "923005054662",
+      background_color: "#f9fafb",
+      surface_color: "#ffffff",
+      text_color: "#1f2937",
+      primary_action_color: "#2563eb",
+      secondary_action_color: "#60a5fa",
+      font_family: "Inter",
+      font_size: 16
+    };
+
+    const carData = [
+      {
+        id: 1,
+        name: "BMW 3 Series",
+        year: 2022,
+        price: "PKR 8,500,000",
+        mileage: "12,000 km",
+        condition: "Excellent",
+        image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&h=500&fit=crop",
+        specs: ["2.0L Turbo", "Automatic", "RWD", "Leather Interior"],
+        features: ["Navigation", "Sunroof", "Premium Sound", "Parking Sensors"],
+        description: "Luxury sedan with premium features and exceptional performance. Meticulously maintained with full service history."
+      },
+      {
+        id: 2,
+        name: "Toyota Land Cruiser",
+        year: 2021,
+        price: "PKR 12,500,000",
+        mileage: "28,000 km",
+        condition: "Excellent",
+        image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&h=500&fit=crop",
+        specs: ["4.0L V6", "Automatic", "4WD", "7 Seater"],
+        features: ["4x4", "Cruise Control", "All Terrain", "Power Seats"],
+        description: "Premium SUV with legendary reliability and off-road capability. Perfect for family adventures."
+      },
+      {
+        id: 3,
+        name: "Honda Civic",
+        year: 2023,
+        price: "PKR 6,200,000",
+        mileage: "8,500 km",
+        condition: "Like New",
+        image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&h=500&fit=crop",
+        specs: ["1.5L Turbo", "CVT", "FWD", "Sport Mode"],
+        features: ["Lane Assist", "Adaptive Cruise", "Apple CarPlay", "LED Lights"],
+        description: "Modern sedan with cutting-edge technology and sporty performance. Almost brand new condition."
+      },
+      {
+        id: 4,
+        name: "Mercedes-Benz E-Class",
+        year: 2020,
+        price: "PKR 11,800,000",
+        mileage: "35,000 km",
+        condition: "Excellent",
+        image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=500&fit=crop",
+        specs: ["2.0L Turbo", "9-Speed Auto", "RWD", "Premium Interior"],
+        features: ["Burmester Sound", "Panoramic Roof", "Air Suspension", "Massage Seats"],
+        description: "Executive luxury sedan with unmatched comfort and advanced safety features. Loaded with premium options."
+      },
+      {
+        id: 5,
+        name: "Audi Q7",
+        year: 2021,
+        price: "PKR 14,200,000",
+        mileage: "22,000 km",
+        condition: "Excellent",
+        image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=500&fit=crop",
+        specs: ["3.0L V6", "8-Speed Auto", "Quattro AWD", "7 Seater"],
+        features: ["Virtual Cockpit", "Matrix LED", "Air Suspension", "Bang & Olufsen"],
+        description: "Luxurious 7-seater SUV with quattro all-wheel drive and cutting-edge technology throughout."
+      },
+      {
+        id: 6,
+        name: "Toyota Corolla",
+        year: 2022,
+        price: "PKR 4,800,000",
+        mileage: "15,000 km",
+        condition: "Excellent",
+        image: "https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=800&h=500&fit=crop",
+        specs: ["1.8L Engine", "CVT", "FWD", "Fuel Efficient"],
+        features: ["Smart Entry", "Push Start", "Cruise Control", "Touchscreen"],
+        description: "Reliable and fuel-efficient sedan, perfect for daily commuting. Well maintained with low mileage."
+      }
+    ];
+
+    let currentPage = 'home';
+    let selectedCarId = null;
+
+    function navigateTo(page, carId = null) {
+      document.querySelectorAll('.page-container').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page-${page}`).classList.add('active');
+      currentPage = page;
+      selectedCarId = carId;
+
+      if (page === 'car-detail' && carId) {
+        renderCarDetail(carId);
+      }
+
+      const mobileMenu = document.getElementById('mobile-menu');
+      const hamburger = document.getElementById('hamburger');
+      mobileMenu.classList.remove('active');
+      hamburger.classList.remove('active');
+
+      window.scrollTo(0, 0);
+    }
+
+    function renderCarCard(car, container) {
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded-lg shadow-lg overflow-hidden card-hover cursor-pointer';
+      card.innerHTML = `
+        <img src="${car.image}" alt="${car.name}" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-bold mb-2 text-gray-800">${car.name}</h3>
+          <p class="text-blue-600 text-xl font-bold mb-3">${car.price}</p>
+          <div class="space-y-2 text-gray-600 mb-4">
+            <p>📅 Year: ${car.year}</p>
+            <p>🛣️ Mileage: ${car.mileage}</p>
+            <p>✨ Condition: ${car.condition}</p>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-all">View Details</button>
+        </div>
+      `;
+      card.addEventListener('click', () => navigateTo('car-detail', car.id));
+      container.appendChild(card);
+    }
+
+    function renderCarDetail(carId) {
+      const car = carData.find(c => c.id === carId);
+      if (!car) return;
+
+      const container = document.getElementById('car-detail-content');
+      container.innerHTML = `
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <img src="${car.image}" alt="${car.name}" class="w-full rounded-lg shadow-lg">
+          </div>
+          <div>
+            <h1 class="text-4xl font-bold mb-4 text-gray-800">${car.name}</h1>
+            <p class="text-3xl text-blue-600 font-bold mb-6">${car.price}</p>
+            
+            <div class="bg-blue-50 p-6 rounded-lg mb-6">
+              <h3 class="text-xl font-bold mb-4 text-blue-900">Key Details</h3>
+              <div class="grid grid-cols-2 gap-4 text-gray-700">
+                <div><span class="font-semibold">Year:</span> ${car.year}</div>
+                <div><span class="font-semibold">Mileage:</span> ${car.mileage}</div>
+                <div><span class="font-semibold">Condition:</span> ${car.condition}</div>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <h3 class="text-xl font-bold mb-3 text-gray-800">Specifications</h3>
+              <div class="flex flex-wrap gap-2">
+                ${car.specs.map(spec => `<span class="spec-badge">${spec}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <h3 class="text-xl font-bold mb-3 text-gray-800">Features</h3>
+              <div class="flex flex-wrap gap-2">
+                ${car.features.map(feature => `<span class="spec-badge">${feature}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <h3 class="text-xl font-bold mb-3 text-gray-800">Description</h3>
+              <p class="text-gray-700 leading-relaxed">${car.description}</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-lg font-semibold transition-all shadow-lg hover:shadow-xl" onclick="navigateTo('contact')">Contact Us</button>
+              <a href="https://wa.me/${window.elementSdk?.config?.whatsapp_number || defaultConfig.whatsapp_number}?text=I'm interested in ${car.name} - ${car.price}" target="_blank" rel="noopener noreferrer" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-4 rounded-lg font-semibold transition-all shadow-lg hover:shadow-xl text-center">WhatsApp Inquiry</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initializePage() {
+      const featuredCars = document.getElementById('featured-cars');
+      const allCars = document.getElementById('all-cars');
+      
+      carData.slice(0, 3).forEach(car => renderCarCard(car, featuredCars));
+      carData.forEach(car => renderCarCard(car, allCars));
+
+      document.querySelectorAll('[data-page]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const page = e.currentTarget.getAttribute('data-page');
+          navigateTo(page);
+        });
+      });
+
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+      });
+
+      const sellForm = document.getElementById('sell-form');
+      sellForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('sell-success').classList.remove('hidden');
+        sellForm.reset();
+        setTimeout(() => {
+          document.getElementById('sell-success').classList.add('hidden');
+        }, 5000);
+      });
+
+      const purchaseForm = document.getElementById('purchase-form');
+      purchaseForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('purchase-success').classList.remove('hidden');
+        purchaseForm.reset();
+        setTimeout(() => {
+          document.getElementById('purchase-success').classList.add('hidden');
+        }, 5000);
+      });
+
+      const contactForm = document.getElementById('contact-form');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('contact-success').classList.remove('hidden');
+        contactForm.reset();
+        setTimeout(() => {
+          document.getElementById('contact-success').classList.add('hidden');
+        }, 5000);
+      });
+    }
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      document.body.style.backgroundColor = bgColor;
+      document.body.style.color = textColor;
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+
+      const companyName = config.company_name || defaultConfig.company_name;
+      const tagline = config.tagline || defaultConfig.tagline;
+      const ownerName = config.owner_name || defaultConfig.owner_name;
+      const phoneNumber = config.phone_number || defaultConfig.phone_number;
+      const email = config.email || defaultConfig.email;
+      const address = config.address || defaultConfig.address;
+      const whatsappNumber = config.whatsapp_number || defaultConfig.whatsapp_number;
+
+      document.getElementById('nav-company-name').textContent = companyName;
+      document.getElementById('nav-tagline').textContent = tagline;
+      document.getElementById('hero-title').textContent = `Welcome to ${companyName}`;
+      document.getElementById('about-company-name').textContent = companyName;
+      document.getElementById('contact-owner-name').textContent = ownerName;
+      document.getElementById('contact-phone').textContent = phoneNumber;
+      document.getElementById('contact-email').textContent = email;
+      document.getElementById('contact-address').textContent = address;
+      document.getElementById('footer-company-name').textContent = companyName;
+      document.getElementById('footer-phone').textContent = `📞 ${phoneNumber}`;
+      document.getElementById('footer-address').textContent = `📍 ${address}`;
+      document.getElementById('footer-copyright').textContent = companyName;
+      document.getElementById('whatsapp-button').href = `https://wa.me/${whatsappNumber}`;
+      document.getElementById('contact-whatsapp-btn').href = `https://wa.me/${whatsappNumber}?text=Hello, I would like to inquire about your vehicles`;
+      document.getElementById('contact-form-whatsapp').href = `https://wa.me/${whatsappNumber}?text=Hello, I would like to inquire about your vehicles`;
+
+      const styleElement = document.createElement('style');
+      styleElement.innerHTML = `
+        .bg-white { background-color: ${surfaceColor} !important; }
+        .text-blue-600 { color: ${primaryColor} !important; }
+        .bg-blue-600 { background-color: ${primaryColor} !important; }
+        .bg-blue-700 { background-color: ${primaryColor} !important; }
+        .hover\\:bg-blue-700:hover { background-color: ${primaryColor} !important; }
+        .hover\\:bg-blue-800:hover { background-color: ${primaryColor} !important; }
+        .text-blue-200 { color: ${secondaryColor} !important; }
+        .text-blue-900 { color: ${primaryColor} !important; }
+        .bg-blue-50 { background-color: ${surfaceColor} !important; }
+        .border-blue-500 { border-color: ${primaryColor} !important; }
+        .ring-blue-500 { --tw-ring-color: ${primaryColor} !important; }
+      `;
+      document.head.appendChild(styleElement);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["company_name", config.company_name || defaultConfig.company_name],
+          ["tagline", config.tagline || defaultConfig.tagline],
+          ["owner_name", config.owner_name || defaultConfig.owner_name],
+          ["phone_number", config.phone_number || defaultConfig.phone_number],
+          ["email", config.email || defaultConfig.email],
+          ["address", config.address || defaultConfig.address],
+          ["whatsapp_number", config.whatsapp_number || defaultConfig.whatsapp_number]
+        ])
+      });
+    }
+
+    initializePage();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a28171e735590a4',t:'MTc2MzgxMDk4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
